@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nagad Bank - ডিজিটাল লোন সেবা</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --teal: #0f8b8d;
+            --teal-dark: #0a686a;
+            --green: #16936a;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --soft-teal: #e6f6f6;
+            --gold-bright: #f59e0b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+
+        /* Hide external Netlify / floating widgets & badges */
+        [class*="netlify"],
+        [id*="netlify"],
+        a[href*="netlify.com"],
+        iframe[src*="netlify"] {
+            display: none !important;
+            visibility: hidden !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+        }
+
+        .phone-frame {
+            max-width: 440px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background: var(--bg);
+            box-shadow: 0 0 30px rgba(15, 23, 42, 0.08);
+            position: relative;
+        }
+
+        @keyframes goldGlow {
+            0%, 100% { box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.55), 0 8px 20px rgba(217, 119, 6, 0.16); }
+            50% { box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.95), 0 10px 26px rgba(245, 158, 11, 0.32); }
+        }
+
+        @keyframes sparklePop {
+            0%, 100% { opacity: 0.25; transform: scale(0.75) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1.2) rotate(35deg); }
+        }
+
+        @keyframes headlineMarquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        .sparkle-border {
+            border: 1.5px solid var(--gold-bright);
+            animation: goldGlow 2.4s infinite ease-in-out;
+            position: relative;
+        }
+
+        .sparkle-dot {
+            position: absolute;
+            color: #fbbf24;
+            font-size: 11px;
+            pointer-events: none;
+            animation: sparklePop 1.7s infinite ease-in-out;
+        }
+
+        .sd-tl { top: 8px; left: 10px; animation-delay: 0s; }
+        .sd-tr { top: 8px; right: 10px; animation-delay: 0.5s; }
+        .sd-bl { bottom: 8px; left: 12px; animation-delay: 0.9s; }
+        .sd-br { bottom: 8px; right: 12px; animation-delay: 0.3s; }
+
+        .topbar {
+            background: var(--teal);
+            color: #fff;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            box-shadow: 0 3px 12px rgba(10, 104, 106, 0.16);
+        }
+
+        .brand-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nagad-logo-badge {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: linear-gradient(145deg, #ef233c, #f77f00);
+            border: 2px solid #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 800;
+            line-height: 1;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+            flex-shrink: 0;
+        }
+
+        .nagad-logo-badge svg {
+            width: 23px;
+            height: 18px;
+        }
+
+        .nagad-logo-badge span {
+            font-size: 9.5px;
+            margin-top: 1px;
+        }
+
+        .balance-pill {
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            color: #fff;
+            padding: 3px 11px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 3px;
+            transition: 0.15s;
+        }
+
+        .headline-strip {
+            background: #0f172a;
+            color: #fde68a;
+            height: 29px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            border-bottom: 1.5px solid #f59e0b;
+            font-size: 12px;
+        }
+
+        .headline-badge {
+            background: var(--teal-dark);
+            color: #fff;
+            font-weight: 700;
+            padding: 0 11px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-shrink: 0;
+            z-index: 2;
+            font-size: 11px;
+        }
+
+        .headline-track {
+            flex: 1;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .headline-text {
+            display: inline-block;
+            padding-left: 100%;
+            animation: headlineMarquee 18s linear infinite;
+            font-weight: 600;
+        }
+
+        .sub-header {
+            background: var(--teal);
+            color: #fff;
+            padding: 13px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 15px;
+            box-shadow: 0 2px 8px rgba(10, 104, 106, 0.14);
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.14);
+            border: none;
+            color: #fff;
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .screen {
+            padding: 16px;
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 16px;
+            margin-bottom: 14px;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+        }
+
+        .form-group {
+            margin-bottom: 13px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 5px;
+        }
+
+        .input-box {
+            display: flex;
+            align-items: center;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            background: #fff;
+            overflow: hidden;
+        }
+
+        .input-prefix {
+            background: #fef9c3;
+            color: #854d0e;
+            padding: 10px 12px;
+            font-size: 14px;
+            border-right: 1px solid #fde68a;
+        }
+
+        .control {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 14px;
+            color: var(--text);
+            background: #fff;
+            outline: none;
+            transition: 0.15s;
+        }
+
+        .input-box .control {
+            border: none;
+            border-radius: 0;
+        }
+
+        .control:focus {
+            border-color: var(--teal);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 11px 14px;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: 0.15s;
+        }
+
+        .btn-teal {
+            background: var(--teal);
+            color: #fff;
+        }
+
+        .btn-teal:hover {
+            background: var(--teal-dark);
+        }
+
+        .btn-green {
+            background: var(--green);
+            color: #fff;
+        }
+
+        .link-btn {
+            background: none;
+            border: none;
+            color: var(--teal);
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .welcome-banner {
+            text-align: center;
+            margin-bottom: 14px;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 12px;
+        }
+
+        .welcome-banner h3 {
+            color: #be123c;
+            font-size: 20px;
+            margin-bottom: 2px;
+        }
+
+        .welcome-banner p {
+            font-size: 12.5px;
+            color: var(--muted);
+        }
+
+        .bank-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .bank-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 11px 6px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.15s;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+        }
+
+        .bank-card:hover {
+            border-color: var(--teal);
+            background: var(--soft-teal);
+            transform: translateY(-2px);
+        }
+
+        .bank-logo-frame {
+            width: 50px;
+            height: 50px;
+            margin: 0 auto 6px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            background: #ffffff;
+            padding: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .bank-logo-frame svg {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .bank-card span {
+            font-size: 11.5px;
+            font-weight: 700;
+            display: block;
+            color: var(--text);
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .service-item {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 10px 4px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+
+        .service-circle {
+            width: 38px;
+            height: 38px;
+            margin: 0 auto 5px;
+            border-radius: 50%;
+            border: 1.5px solid var(--teal);
+            background: var(--soft-teal);
+            color: var(--teal-dark);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+        }
+
+        .service-item span {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .promo-card {
+            background: linear-gradient(120deg, #9d174d, #db2777);
+            color: #fff;
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin-bottom: 12px;
+            box-shadow: 0 6px 16px rgba(157, 23, 77, 0.18);
+        }
+
+        .live-ticker {
+            background: #fff;
+            border-left: 4px solid var(--green);
+            border-radius: 11px;
+            padding: 10px 12px;
+            font-size: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            margin-bottom: 12px;
+        }
+
+        .nagad-poster-card {
+            background: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1.5px solid #e2e8f0;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+            margin-bottom: 14px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 9px 0;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 14px;
+        }
+
+        .schedule-card {
+            background: #fff;
+            border-left: 4px solid var(--teal);
+            border-radius: 11px;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-top: 1px solid var(--border);
+            border-right: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nid-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 12px 0 16px;
+        }
+
+        .nid-box {
+            border: 1.5px dashed #94a3b8;
+            border-radius: 11px;
+            padding: 12px 8px;
+            text-align: center;
+            background: #f8fafc;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .nid-box img {
+            width: 100%;
+            height: 76px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-top: 6px;
+            display: none;
+        }
+
+        .gateway-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .gw-card {
+            border: 2px solid var(--border);
+            border-radius: 11px;
+            padding: 10px 6px;
+            text-align: center;
+            cursor: pointer;
+            background: #fff;
+            transition: 0.15s;
+        }
+
+        .gw-card.selected {
+            border-color: var(--teal);
+            background: var(--soft-teal);
+        }
+
+        .gw-badge {
+            font-weight: 800;
+            font-size: 14px;
+            margin-bottom: 3px;
+        }
+
+        .custom-modal-bg {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.58);
+            backdrop-filter: blur(2px);
+            z-index: 80;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .custom-modal-bg.show {
+            display: flex;
+        }
+
+        .custom-modal-box {
+            width: 100%;
+            max-width: 390px;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 18px;
+            max-height: 82vh;
+            overflow-y: auto;
+        }
+
+        .history-entry {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 3px solid var(--teal);
+            border-radius: 9px;
+            padding: 9px 11px;
+            margin-bottom: 8px;
+            font-size: 12.5px;
+        }
+
+        .toast-pill {
+            position: fixed;
+            bottom: 74px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #0f172a;
+            color: #fff;
+            border: 1px solid #f59e0b;
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+            z-index: 95;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.25s ease;
+            max-width: 390px;
+            width: calc(100% - 32px);
+            text-align: center;
+        }
+
+        .toast-pill.visible {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 440px;
+            background: #fff;
+            border-top: 1px solid var(--border);
+            display: none;
+            grid-template-columns: repeat(3, 1fr);
+            padding: 6px 0;
+            z-index: 45;
+            box-shadow: 0 -3px 12px rgba(15, 23, 42, 0.05);
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 700;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .tab-btn.active {
+            color: var(--teal);
+        }
+
+        .tab-btn i {
+            font-size: 17px;
+        }
+
+        .muted {
+            color: var(--muted);
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+<svg style="display:none;" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="nagad-runner-mark" viewBox="0 0 100 80">
+        <path d="M22 46 A28 28 0 1 1 68 62" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round"/>
+        <path d="M56 12 L78 8 L72 28 Z" fill="#ffffff"/>
+        <circle cx="52" cy="26" r="5" fill="#ffffff"/>
+        <path d="M46 33 L55 37 L50 48 L41 56 M55 37 L64 41 L60 51 M50 48 L59 58" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </symbol>
+</svg>
+
+<div class="phone-frame">
+
+    <!-- 1. AUTH SCREEN -->
+    <div id="screen-auth" class="screen active">
+        <div class="card sparkle-border" style="margin-top: 16px; text-align: center;">
+            <i class="fa-solid fa-sparkles sparkle-dot sd-tl"></i>
+            <i class="fa-solid fa-sparkles sparkle-dot sd-tr"></i>
+
+            <div class="nagad-logo-badge" style="width: 60px; height: 60px; margin: 0 auto 8px; border-radius: 14px;">
+                <svg><use href="#nagad-runner-mark"></use></svg>
+                <span style="font-size:11px;">নগদ</span>
+            </div>
+            <h2 style="color: var(--teal); margin-bottom: 3px;">Nagad Bank</h2>
+            <p class="muted" style="margin-bottom: 14px;">নিরাপদ লগইন ও রেজিস্ট্রেশন পোর্টাল</p>
+
+            <!-- Login -->
+            <div id="loginView" style="text-align: left;">
+                <div class="form-group">
+                    <label>মোবাইল নম্বর (১১ ডিজিট)</label>
+                    <div class="input-box">
+                        <span class="input-prefix"><i class="fa-solid fa-phone"></i></span>
+                        <input type="tel" id="loginUser" class="control" maxlength="11" placeholder="01XXXXXXXXX">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>পাসওয়ার্ড</label>
+                    <div class="input-box">
+                        <span class="input-prefix"><i class="fa-solid fa-lock"></i></span>
+                        <input type="password" id="loginPass" class="control" placeholder="আপনার পাসওয়ার্ড লিখুন">
+                        <button type="button" onclick="togglePass('loginPass')" style="background:none;border:none;padding:0 10px;color:var(--muted);cursor:pointer;"><i class="fa-solid fa-eye"></i></button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>সিকিউরিটি যাচাই: <strong id="loginCapText" style="color: var(--teal);"></strong></label>
+                    <input type="number" id="loginCapInput" class="control" placeholder="সঠিক যোগফল লিখুন">
+                </div>
+                <div id="loginError" style="color: #dc2626; font-size: 12px; margin-bottom: 8px; font-weight: 600;"></div>
+                <button class="btn btn-teal" onclick="doLogin()"><i class="fa-solid fa-right-to-bracket"></i> লগইন করুন</button>
+                <div style="text-align: center; margin-top: 14px;">
+                    <p class="muted">এখনো অ্যাকাউন্ট নেই?</p>
+                    <button class="link-btn" onclick="switchAuth('reg')">নতুন অ্যাকাউন্ট তৈরি করুন</button>
+                </div>
+            </div>
+
+            <!-- Register -->
+            <div id="regView" style="text-align: left; display: none;">
+                <div class="form-group">
+                    <label>পূর্ণ নাম</label>
+                    <div class="input-box">
+                        <span class="input-prefix"><i class="fa-solid fa-user"></i></span>
+                        <input type="text" id="regName" class="control" placeholder="আপনার নাম লিখুন">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>মোবাইল নম্বর (01 দিয়ে শুরু)</label>
+                    <div class="input-box">
+                        <span class="input-prefix"><i class="fa-solid fa-phone"></i></span>
+                        <input type="tel" id="regPhone" class="control" maxlength="11" placeholder="01XXXXXXXXX">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>পেশা</label>
+                    <div class="input-box">
+                        <span class="input-prefix"><i class="fa-solid fa-briefcase"></i></span>
+                        <select id="regJob" class="control">
+                            <option value="ছাত্র">ছাত্র</option>
+                            <option value="ব্যবসায়ী">ব্যবসায়ী</option>
+                            <option value="চাকরিজীবী">চাকরিজীবী</option>
+                            <option value="অন্যান্য">অন্যান্য</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>গ্রাহক অ্যাড / রেফার কোড (থাকলে দিন)</label>
+                    <div class="input-box">
+                        <span class="input-prefix"><i class="fa-solid fa-user-plus"></i></span>
+                        <input type="text" id="regRefCode" class="control" placeholder="যেমন: NGD1234">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>শক্ত পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর, বড়/ছোট হাতের অক্ষর, সংখ্যা ও চিহ্ন যেমন @, #)</label>
+                    <div class="input-box">
+                        <span class="input-prefix"><i class="fa-solid fa-lock"></i></span>
+                        <input type="password" id="regPass" class="control" placeholder="যেমন: Nagad@1234">
+                        <button type="button" onclick="togglePass('regPass')" style="background:none;border:none;padding:0 10px;color:var(--muted);cursor:pointer;"><i class="fa-solid fa-eye"></i></button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>পাসওয়ার্ড নিশ্চিত করুন</label>
+                    <input type="password" id="regPassConfirm" class="control" placeholder="পাসওয়ার্ড আবার লিখুন">
+                </div>
+                <div class="form-group">
+                    <label>সিকিউরিটি যাচাই: <strong id="regCapText" style="color: var(--teal);"></strong></label>
+                    <input type="number" id="regCapInput" class="control" placeholder="সঠিক যোগফল লিখুন">
+                </div>
+                <div id="regError" style="color: #dc2626; font-size: 12px; margin-bottom: 8px; font-weight: 600;"></div>
+                <button class="btn btn-teal" onclick="doRegister()"><i class="fa-solid fa-user-plus"></i> রেজিস্টার</button>
+                <div style="text-align: center; margin-top: 14px;">
+                    <p class="muted">ইতিমধ্যে অ্যাকাউন্ট আছে?</p>
+                    <button class="link-btn" onclick="switchAuth('login')">লগইন করুন</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. HOME SCREEN -->
+    <div id="screen-home" class="screen" style="padding: 0;">
+        <div class="topbar">
+            <div class="brand-row">
+                <div class="nagad-logo-badge">
+                    <svg><use href="#nagad-runner-mark"></use></svg>
+                    <span>নগদ</span>
+                </div>
+                <div>
+                    <div style="font-size: 13px; font-weight: 700;" id="hdrName">ইউজার</div>
+                    <button class="balance-pill" id="balanceBtn" onclick="toggleBalance()">Tap To Balance</button>
+                </div>
+            </div>
+            <button title="লগআউট" onclick="doLogout()" style="background:rgba(255,255,255,0.15);border:none;color:#fff;width:32px;height:32px;border-radius:8px;cursor:pointer;">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </button>
+        </div>
+
+        <div class="headline-strip">
+            <div class="headline-badge"><i class="fa-solid fa-bullhorn"></i> নোটিশ</div>
+            <div class="headline-track">
+                <span class="headline-text" id="headlineNoticeText">
+                    স্বাগতম Nagad Bank-এ! সর্বনিম্ন ৩,০০০ টাকা থেকে লোন শুরু • মাত্র ৭% জামানতে সহজ লোন।
+                </span>
+            </div>
+        </div>
+
+        <div style="padding: 14px;">
+            <div class="welcome-banner">
+                <h3>স্বাগতম, জনাব!</h3>
+                <p>সর্বনিম্ন ৩,০০০ টাকা থেকে লোন আবেদন করতে অপশন সিলেক্ট করুন</p>
+            </div>
+
+            <div class="bank-grid">
+                <div class="bank-card" onclick="startLoanForm('আশা ব্যাংক লোন')">
+                    <div class="bank-logo-frame">
+                        <svg viewBox="0 0 100 100">
+                            <polygon points="50,2 62,25 88,12 75,38 98,50 75,62 88,88 62,75 50,98 38,75 12,88 25,62 2,50 25,38 12,12 38,25" fill="#d9a726"/>
+                            <circle cx="50" cy="50" r="28" fill="#ffffff"/>
+                            <circle cx="38" cy="38" r="5" fill="#d9a726"/>
+                            <circle cx="62" cy="38" r="5" fill="#d9a726"/>
+                            <circle cx="38" cy="62" r="5" fill="#d9a726"/>
+                            <circle cx="62" cy="62" r="5" fill="#d9a726"/>
+                            <polygon points="50,24 55,45 76,50 55,55 50,76 45,55 24,50 45,45" fill="none" stroke="#d9a726" stroke-width="3"/>
+                        </svg>
+                    </div>
+                    <span>আশা লোন</span>
+                </div>
+
+                <div class="bank-card" onclick="startLoanForm('পূবালী ব্যাংক লোন')">
+                    <div class="bank-logo-frame">
+                        <svg viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="44" fill="none" stroke="#0b6b2b" stroke-width="5"/>
+                            <polygon points="50,14 82,38 70,76 30,76 18,38" fill="none" stroke="#0b6b2b" stroke-width="4"/>
+                            <path d="M50 32 L50 68 M42 42 Q50 38 50 46 M58 42 Q50 38 50 46 M42 54 Q50 50 50 58 M58 54 Q50 50 50 58" stroke="#0b6b2b" stroke-width="3" fill="none"/>
+                            <ellipse cx="50" cy="64" rx="11" ry="4" fill="#0b6b2b"/>
+                        </svg>
+                    </div>
+                    <span>পূবালী লোন</span>
+                </div>
+
+                <div class="bank-card" onclick="startLoanForm('ইসলামী ব্যাংক লোন')">
+                    <div class="bank-logo-frame">
+                        <svg viewBox="0 0 100 100">
+                            <circle cx="50" cy="48" r="36" fill="#0a6328"/>
+                            <path d="M36 68 L36 38 Q50 20 64 38 L64 68 Z" fill="#ffffff"/>
+                            <path d="M10 66 Q50 86 90 66 L90 76 Q50 94 10 76 Z" fill="#0a6328"/>
+                            <text x="50" y="85" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">ISLAMIC BANK</text>
+                        </svg>
+                    </div>
+                    <span>ইসলামী লোন</span>
+                </div>
+
+                <div class="bank-card" onclick="startLoanForm('সিটি ব্যাংক লোন')">
+                    <div class="bank-logo-frame">
+                        <svg viewBox="0 0 100 100">
+                            <path d="M12 34 L42 16 L54 44 L22 52 Z" fill="#d91e2a"/>
+                            <path d="M42 16 L78 24 L54 44 Z" fill="#e5e7eb"/>
+                            <path d="M22 52 L54 44 L44 82 Z" fill="#d91e2a"/>
+                            <path d="M54 44 L90 56 L44 82 Z" fill="#cbd5e1"/>
+                            <path d="M16 74 Q52 46 92 58" fill="none" stroke="#111827" stroke-width="3"/>
+                            <text x="54" y="94" font-size="14" font-weight="bold" fill="#d91e2a" text-anchor="middle">city bank</text>
+                        </svg>
+                    </div>
+                    <span>সিটি লোন</span>
+                </div>
+
+                <div class="bank-card" onclick="startLoanForm('জনতা ব্যাংক লোন')">
+                    <div class="bank-logo-frame">
+                        <svg viewBox="0 0 100 100">
+                            <rect x="16" y="10" width="68" height="62" rx="16" fill="none" stroke="#0088cc" stroke-width="6"/>
+                            <path d="M46 22 L46 52 Q46 62 34 62" fill="none" stroke="#0088cc" stroke-width="4"/>
+                            <path d="M53 22 L53 54 Q53 64 40 64" fill="none" stroke="#0088cc" stroke-width="3.5"/>
+                            <path d="M60 22 L60 36 Q72 36 72 44 Q72 52 58 54" fill="none" stroke="#0088cc" stroke-width="4"/>
+                            <text x="50" y="90" font-size="14" font-weight="bold" fill="#0088cc" text-anchor="middle">জনতা ব্যাংক</text>
+                        </svg>
+                    </div>
+                    <span>জনতা লোন</span>
+                </div>
+
+                <div class="bank-card" onclick="startLoanForm('PLB স্মার্ট ব্যাংক লোন')">
+                    <div class="bank-logo-frame">
+                        <svg viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="46" fill="#0072bc"/>
+                            <circle cx="50" cy="50" r="37" fill="#ffffff"/>
+                            <rect x="26" y="24" width="48" height="44" fill="#0072bc"/>
+                            <circle cx="42" cy="46" r="14" fill="#93c5fd" opacity="0.55"/>
+                            <circle cx="42" cy="46" r="7" fill="#ffffff"/>
+                            <path d="M22 72 Q56 66 76 24 L76 72 Z" fill="#eab308"/>
+                        </svg>
+                    </div>
+                    <span>PLB ব্যাংক</span>
+                </div>
+            </div>
+
+            <div class="service-grid">
+                <div class="service-item" onclick="showScreen('screen-cashout')">
+                    <div class="service-circle"><i class="fa-solid fa-money-bill-transfer"></i></div>
+                    <span>ক্যাশ আউট</span>
+                </div>
+                <div class="service-item" onclick="showScreen('screen-deposit')">
+                    <div class="service-circle"><i class="fa-solid fa-wallet"></i></div>
+                    <span>জামানত জমা</span>
+                </div>
+                <div class="service-item" onclick="showToast('প্রোফাইল: ' + state.user + ' • ব্যালেন্স: ৳' + state.balance.toFixed(2))">
+                    <div class="service-circle"><i class="fa-solid fa-user"></i></div>
+                    <span>প্রোফাইল</span>
+                </div>
+                <div class="service-item" onclick="openInboxModal()">
+                    <div class="service-circle"><i class="fa-solid fa-file-invoice"></i></div>
+                    <span>হিস্টরি</span>
+                </div>
+                <div class="service-item" onclick="openReferScreen()">
+                    <div class="service-circle"><i class="fa-solid fa-user-plus"></i></div>
+                    <span>গ্রাহক অ্যাড</span>
+                </div>
+                <div class="service-item" onclick="showToast('Nagad Bank সাপোর্ট: সকাল ৯টা - রাত ১০টা')">
+                    <div class="service-circle"><i class="fa-brands fa-whatsapp"></i></div>
+                    <span>যোগাযোগ</span>
+                </div>
+                <div class="service-item" onclick="openInboxModal()">
+                    <div class="service-circle"><i class="fa-solid fa-bell"></i></div>
+                    <span>নোটিশ</span>
+                </div>
+                <div class="service-item" onclick="showToast('Nagad Bank: সর্বনিম্ন ৩,০০০ টাকা থেকে লোন শুরু')">
+                    <div class="service-circle"><i class="fa-solid fa-info"></i></div>
+                    <span>সম্পর্কে</span>
+                </div>
+            </div>
+
+            <div class="promo-card">
+                <div style="font-size: 18px; font-weight: 700; margin-bottom: 4px;">ছোট ঋণ, বড় স্বপ্ন!</div>
+                <div style="font-size: 13px; opacity: 0.95;">৩,০০০ টাকা থেকে শুরু • মাত্র ৭% জামানতে সহজ লোন • Nagad Bank</div>
+            </div>
+
+            <div class="live-ticker">
+                <strong style="color: var(--teal);">Nagad Bank আপডেট:</strong> <span id="tickerText">তানভীর আহমেদ • লোন অনুমোদিত: ৳২৫,০০০ • ২ মিনিট আগে</span>
+            </div>
+
+            <div class="nagad-poster-card">
+                <svg viewBox="0 0 600 620" width="100%" style="display:block;">
+                    <defs>
+                        <linearGradient id="ngRedGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#ef233c"/>
+                            <stop offset="100%" stop-color="#f77f00"/>
+                        </linearGradient>
+                        <linearGradient id="ngBgSoft" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#ffffff"/>
+                            <stop offset="100%" stop-color="#f1f5f9"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="600" height="620" fill="url(#ngBgSoft)"/>
+                    <path d="M270 0 Q310 155 600 185 L600 0 Z" fill="#dc2626"/>
+                    <path d="M295 0 Q332 138 600 165 L600 0 Z" fill="#ffffff"/>
+                    <circle cx="382" cy="76" r="42" fill="none" stroke="#f37021" stroke-width="11" stroke-dasharray="205 60"/>
+                    <circle cx="384" cy="64" r="5" fill="#dc2626"/>
+                    <path d="M378 70 L392 75 L385 88 L376 98" stroke="#dc2626" stroke-width="4" fill="none" stroke-linecap="round"/>
+                    <text x="436" y="84" font-size="44" font-weight="900" fill="#dc2626" font-family="sans-serif">নগদ</text>
+                    <text x="436" y="106" font-size="12.5" font-weight="700" fill="#1e293b">ডাক বিভাগের ডিজিটাল লেনদেন</text>
+
+                    <circle cx="145" cy="145" r="46" fill="#e0ac69"/>
+                    <path d="M98 138 Q135 82 190 125 Q182 88 142 90 Q105 94 98 138 Z" fill="#0f172a"/>
+                    <path d="M40 430 Q55 215 155 215 Q245 218 265 430 Z" fill="#dc2626"/>
+                    <circle cx="172" cy="285" r="18" fill="#ffffff" opacity="0.9"/>
+                    <text x="172" y="290" font-size="11" font-weight="800" fill="#dc2626" text-anchor="middle">নগদ</text>
+                    <rect x="208" y="155" width="96" height="172" rx="14" fill="#1e293b" stroke="#475569" stroke-width="3"/>
+                    <rect x="215" y="166" width="82" height="148" rx="8" fill="#ffffff"/>
+                    <circle cx="256" cy="212" r="22" fill="none" stroke="#f37021" stroke-width="6"/>
+                    <text x="256" y="255" font-size="22" font-weight="900" fill="#dc2626" text-anchor="middle">নগদ</text>
+                    <text x="256" y="270" font-size="9" font-weight="700" fill="#475569" text-anchor="middle">সবসময়, সবখানে</text>
+                    <rect x="148" y="265" width="44" height="36" rx="10" fill="#e0ac69"/>
+                    <rect x="176" y="242" width="16" height="28" rx="7" fill="#e0ac69"/>
+
+                    <polygon points="120,355 142,372 170,364 176,392 204,402 192,428 212,450 186,466 190,494 162,494 148,518 124,502 98,516 86,490 58,488 64,460 40,444 62,422 54,394 82,386 92,360" fill="#dc2626"/>
+                    <text x="125" y="415" font-size="23" font-weight="800" fill="#ffffff" text-anchor="middle">সহজে</text>
+                    <text x="125" y="446" font-size="26" font-weight="900" fill="#facc15" text-anchor="middle">দ্রুত লোন</text>
+                    <text x="125" y="476" font-size="23" font-weight="800" fill="#ffffff" text-anchor="middle">পান</text>
+
+                    <g transform="rotate(-6 445 190)">
+                        <rect x="325" y="162" width="245" height="54" rx="10" fill="#dc2626"/>
+                        <text x="448" y="198" font-size="29" font-weight="900" fill="#ffffff" text-anchor="middle">নগদ ব্যাংক</text>
+                    </g>
+                    <g transform="rotate(-4 445 255)">
+                        <rect x="302" y="218" width="286" height="72" rx="12" fill="#facc15" stroke="#0f172a" stroke-width="2.5"/>
+                        <text x="445" y="265" font-size="42" font-weight="900" fill="#0f172a" text-anchor="middle">টাকা লোন</text>
+                    </g>
+                    <g transform="rotate(-5 450 322)">
+                        <rect x="342" y="290" width="215" height="58" rx="10" fill="#dc2626"/>
+                        <text x="450" y="330" font-size="36" font-weight="900" fill="#ffffff" text-anchor="middle">দিচ্ছে!</text>
+                    </g>
+
+                    <rect x="295" y="368" width="285" height="40" rx="20" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                    <circle cx="316" cy="388" r="11" fill="#16a34a"/>
+                    <path d="M311 388 L315 392 L322 384" stroke="#ffffff" stroke-width="2.5" fill="none"/>
+                    <text x="336" y="393" font-size="16" font-weight="700" fill="#0f172a">অল্প সময়েই লোন অনুমোদন</text>
+
+                    <rect x="295" y="416" width="285" height="40" rx="20" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                    <circle cx="316" cy="436" r="11" fill="#16a34a"/>
+                    <path d="M311 436 L315 440 L322 432" stroke="#ffffff" stroke-width="2.5" fill="none"/>
+                    <text x="336" y="441" font-size="16" font-weight="700" fill="#0f172a">সহজ শর্তে, ঝামেলাহীন</text>
+
+                    <rect x="295" y="464" width="285" height="40" rx="20" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                    <circle cx="316" cy="484" r="11" fill="#16a34a"/>
+                    <path d="M311 484 L315 488 L322 480" stroke="#ffffff" stroke-width="2.5" fill="none"/>
+                    <text x="336" y="489" font-size="16" font-weight="700" fill="#0f172a">মোবাইল থেকেই আবেদন</text>
+
+                    <g onclick="startLoanForm('Nagad পার্সোনাল লোন')" style="cursor:pointer;">
+                        <rect x="306" y="518" width="268" height="50" rx="25" fill="url(#ngRedGrad)" stroke="#ffffff" stroke-width="2"/>
+                        <text x="425" y="550" font-size="21" font-weight="800" fill="#ffffff" text-anchor="middle">এখনই আবেদন করুন</text>
+                        <circle cx="548" cy="543" r="15" fill="#ffffff"/>
+                        <path d="M545 536 L553 543 L545 550" stroke="#dc2626" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    </g>
+
+                    <path d="M0 570 Q280 555 600 578 L600 620 L0 620 Z" fill="#dc2626"/>
+                    <path d="M0 578 Q280 563 600 585" stroke="#facc15" stroke-width="4" fill="none"/>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. LOAN APPLICATION FORM SCREEN -->
+    <div id="screen-loan-form" class="screen" style="padding: 0;">
+        <div class="sub-header">
+            <button class="back-btn" onclick="showScreen('screen-home')"><i class="fa-solid fa-arrow-left"></i></button>
+            <span>LOAN APPLICATION</span>
+        </div>
+        <div style="padding: 16px;">
+            <div class="card">
+                <h3 style="text-align: center; color: var(--teal); margin-bottom: 12px;">লোন আবেদন ফর্ম</h3>
+                <div style="background: #cffafe; color: #155e75; text-align: center; padding: 10px; border-radius: 10px; font-weight: 700; margin-bottom: 14px;" id="selectedSchemeBadge">
+                    নির্বাচিত স্কিম: আশা ব্যাংক লোন
+                </div>
+
+                <div class="form-group">
+                    <label>আপনার নাম</label>
+                    <input type="text" id="loanApplicantName" class="control" placeholder="আপনার পূর্ণ নাম লিখুন">
+                </div>
+
+                <div class="form-group">
+                    <label>লোনের পরিমাণ (৳) — সর্বনিম্ন ৩,০০০ টাকা • জামানত ৭%</label>
+                    <input type="number" id="loanAmountInput" class="control" value="3000" min="3000" max="300000" oninput="liveDepositPreview()">
+                    <div class="muted" style="margin-top: 5px; color: var(--teal); font-weight: 600;" id="live7PercentNote">
+                        আনুমানিক জামানত (৭%): ৳210.00
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>মেয়াদ (মাস)</label>
+                    <select id="loanMonthsInput" class="control">
+                        <option value="3">৩ মাস</option>
+                        <option value="6" selected>৬ মাস</option>
+                        <option value="9">৯ মাস</option>
+                        <option value="12">১২ মাস</option>
+                        <option value="24">২৪ মাস</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>লোনের কারণ</label>
+                    <select id="loanReasonInput" class="control">
+                        <option value="ব্যবসা">ব্যবসা</option>
+                        <option value="শিক্ষা">শিক্ষা</option>
+                        <option value="জরুরি প্রয়োজন">জরুরি প্রয়োজন</option>
+                        <option value="চিকিৎসা">চিকিৎসা</option>
+                    </select>
+                </div>
+
+                <button class="btn btn-teal" onclick="calculateAndShowSchedule()">আবেদন করুন</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. SUMMARY & REPAYMENT SCHEDULE SCREEN -->
+    <div id="screen-schedule" class="screen" style="padding: 0;">
+        <div class="sub-header">
+            <button class="back-btn" onclick="showScreen('screen-loan-form')"><i class="fa-solid fa-arrow-left"></i></button>
+            <span>LOAN APPLICATION</span>
+        </div>
+        <div style="padding: 16px;">
+            <div class="card">
+                <h3 style="color: var(--teal); font-size: 16px; margin-bottom: 10px;">অ্যামাউন্ট বিস্তারিত</h3>
+                <div class="detail-row"><span>লোনের পরিমাণ:</span><strong id="sumPrincipal">৳3,000.00</strong></div>
+                <div class="detail-row"><span>ইন্টারেস্ট রেট:</span><strong id="sumRate">6%</strong></div>
+                <div class="detail-row"><span>মোট ইন্টারেস্ট:</span><strong id="sumInterest">৳180.00</strong></div>
+                <div class="detail-row"><span>মোট পরিশোধযোগ্য:</span><strong id="sumTotal">৳3,180.00</strong></div>
+                <div class="detail-row" style="border-bottom: none;"><span>জামানত (৭%):</span><strong style="color:#0f766e;" id="sumDeposit">৳210.00</strong></div>
+                <button class="btn btn-teal" style="margin-top: 12px;" onclick="showScreen('screen-nid')">এগিয়ে যান</button>
+            </div>
+
+            <h3 style="color: var(--teal); font-size: 16px; margin-bottom: 10px;">পরিশোধের সময়সূচি</h3>
+            <div id="installmentList"></div>
+        </div>
+    </div>
+
+    <!-- 5. NID UPLOAD SCREEN -->
+    <div id="screen-nid" class="screen" style="padding: 0;">
+        <div class="sub-header">
+            <button class="back-btn" onclick="showScreen('screen-schedule')"><i class="fa-solid fa-arrow-left"></i></button>
+            <span>LOAN APPLICATION</span>
+        </div>
+        <div style="padding: 16px;">
+            <div class="card">
+                <h3 style="color: var(--teal); text-align: center; margin-bottom: 8px;">জাতীয় পরিচয়পত্র আপলোড</h3>
+                <p class="muted" style="text-align: center; line-height: 1.5;" id="nidSummaryText">
+                    আপনি ৳3,000 টাকার লোনের জন্য আবেদন করেছেন 6 মাস মেয়াদে (জামানত ৭%: ৳210)। দয়া করে আপনার জাতীয় পরিচয়পত্র আপলোড করুন।
+                </p>
+
+                <div class="nid-grid">
+                    <label class="nid-box" for="nidFrontFile">
+                        <i class="fa-solid fa-id-card" style="font-size: 22px; color: var(--teal);"></i>
+                        <div style="margin-top: 4px; font-weight: 600;">NID Front Image</div>
+                        <img id="nidFrontPreview" alt="Front Preview">
+                        <input type="file" id="nidFrontFile" accept="image/*" style="display:none;" onchange="previewImage(this, 'nidFrontPreview')">
+                    </label>
+                    <label class="nid-box" for="nidBackFile">
+                        <i class="fa-solid fa-id-card" style="font-size: 22px; color: var(--teal);"></i>
+                        <div style="margin-top: 4px; font-weight: 600;">NID Back Image</div>
+                        <img id="nidBackPreview" alt="Back Preview">
+                        <input type="file" id="nidBackFile" accept="image/*" style="display:none;" onchange="previewImage(this, 'nidBackPreview')">
+                    </label>
+                </div>
+
+                <button class="btn btn-teal" onclick="showScreen('screen-deposit')">ডকুমেন্ট জমা দিন</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. DEPOSIT / SECURITY PAYMENT SCREEN -->
+    <div id="screen-deposit" class="screen" style="padding: 0;">
+        <div class="sub-header">
+            <button class="back-btn" onclick="showScreen('screen-home')"><i class="fa-solid fa-arrow-left"></i></button>
+            <span>জামানত জমা</span>
+        </div>
+        <div style="padding: 16px;">
+            <div class="card">
+                <h3 style="color: var(--teal); text-align: center; margin-bottom: 6px;">জামানত জমা করুন</h3>
+                <p class="muted" style="text-align:center;margin-bottom:12px;">লোনের পরিমাণের ৭% জামানত স্বয়ংক্রিয়ভাবে নির্ধারিত হয়েছে</p>
+
+                <div class="form-group">
+                    <label>জামানতের পরিমাণ (লোনের ৭%)</label>
+                    <input type="number" id="depAmountInput" class="control" value="210" readonly style="background:#f8fafc;font-weight:700;color:#0f766e;">
+                </div>
+
+                <div class="form-group">
+                    <label>গেটওয়ে নির্বাচন করুন</label>
+                    <div class="gateway-grid">
+                        <div class="gw-card selected" onclick="selectGateway(this, 'bKash')">
+                            <div class="gw-badge" style="color: #e2136e;">bKash</div>
+                            <span class="muted">বিকাশ</span>
+                        </div>
+                        <div class="gw-card" onclick="selectGateway(this, 'Nagad')">
+                            <div class="gw-badge" style="color: #f97316;">Nagad</div>
+                            <span class="muted">নগদ</span>
+                        </div>
+                        <div class="gw-card" onclick="selectGateway(this, 'Rocket')">
+                            <div class="gw-badge" style="color: #7c3aed;">Rocket</div>
+                            <span class="muted">রকেট</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>সেন্ড মানি নাম্বার</label>
+                    <div style="display: flex; gap: 8px;">
+                        <input type="text" id="sendMoneyNum" class="control" value="01897388467" readonly>
+                        <button type="button" class="btn btn-teal" style="width: auto; padding: 0 14px;" onclick="copyNumber()">কপি</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>ট্রানজেকশন আইডি</label>
+                    <input type="text" id="trxIdInput" class="control" placeholder="TrxID লিখুন">
+                </div>
+
+                <button class="btn btn-green" onclick="submitDepositForm()">জমা দিন</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. CASH OUT / WITHDRAW SCREEN -->
+    <div id="screen-cashout" class="screen" style="padding: 0;">
+        <div class="sub-header">
+            <button class="back-btn" onclick="showScreen('screen-home')"><i class="fa-solid fa-arrow-left"></i></button>
+            <span>ক্যাশ আউট / উত্তোলন</span>
+        </div>
+        <div style="padding: 16px;">
+            <div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;background:#f0fdfa;padding:10px 12px;border-radius:10px;margin-bottom:12px;">
+                    <span style="font-size:13px;font-weight:700;color:#0f766e;">বর্তমান ব্যালেন্স:</span>
+                    <strong style="font-size:15px;color:var(--teal);" id="coCurrentBalance">৳0.00</strong>
+                </div>
+
+                <h3 style="color: var(--teal); text-align: center; margin-bottom: 12px;">গ্রাহক ক্যাশ আউট ফর্ম</h3>
+
+                <div class="form-group">
+                    <label>গ্রাহকের পূর্ণ নাম</label>
+                    <input type="text" id="coCustomerName" class="control" placeholder="আপনার পূর্ণ নাম লিখুন">
+                </div>
+
+                <div class="form-group">
+                    <label>গ্রাহকের বিকাশ / নগদ নম্বর</label>
+                    <input type="tel" id="coBkashNumber" class="control" maxlength="11" placeholder="01XXXXXXXXX">
+                </div>
+
+                <div class="form-group">
+                    <label>গ্রাহকের ঠিকানা</label>
+                    <input type="text" id="coAddress" class="control" placeholder="গ্রাম/মহল্লা, থানা, জেলা লিখুন">
+                </div>
+
+                <div class="form-group">
+                    <label>উত্তোলনের পরিমাণ (৳)</label>
+                    <input type="number" id="coAmount" class="control" placeholder="যেমন: 1000">
+                </div>
+
+                <button class="btn btn-green" onclick="submitCashOut()">উত্তোলন রিকোয়েস্ট পাঠান</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 8. CUSTOMER ADD / REFERRAL SCREEN -->
+    <div id="screen-refer" class="screen" style="padding: 0;">
+        <div class="sub-header">
+            <button class="back-btn" onclick="showScreen('screen-home')"><i class="fa-solid fa-arrow-left"></i></button>
+            <span>গ্রাহক অ্যাড ও রেফার লিংক</span>
+        </div>
+        <div style="padding: 16px;">
+            <div class="card sparkle-border">
+                <i class="fa-solid fa-sparkles sparkle-dot sd-tl"></i>
+                <i class="fa-solid fa-sparkles sparkle-dot sd-tr"></i>
+
+                <h3 style="color: var(--teal); text-align: center; margin-bottom: 6px;">নতুন গ্রাহক যুক্ত করুন</h3>
+                <p class="muted" style="text-align: center; margin-bottom: 14px;">
+                    নিচের রেফার লিংক বা কোডটি কপি করে অন্য কাউকে দিন। তিনি এই লিংকে প্রবেশ করে অ্যাকাউন্ট খুলে লোন নিতে পারবেন।
+                </p>
+
+                <div class="form-group">
+                    <label>আপনার রেফার কোড</label>
+                    <div style="display: flex; gap: 8px;">
+                        <input type="text" id="myReferCodeInput" class="control" readonly style="font-weight:700;color:var(--teal);">
+                        <button type="button" class="btn btn-teal" style="width: auto; padding: 0 14px;" onclick="copyReferText('myReferCodeInput')">কোড কপি</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>গ্রাহক ইনভাইট লিংক</label>
+                    <div style="display: flex; gap: 8px;">
+                        <input type="text" id="myReferLinkInput" class="control" readonly style="font-size:12px;">
+                        <button type="button" class="btn btn-green" style="width: auto; padding: 0 14px;" onclick="copyReferText('myReferLinkInput')">লিংক কপি</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- INBOX MODAL -->
+    <div class="custom-modal-bg" id="customModal">
+        <div class="custom-modal-box sparkle-border">
+            <i class="fa-solid fa-sparkles sparkle-dot sd-tl"></i>
+            <i class="fa-solid fa-sparkles sparkle-dot sd-tr"></i>
+            <i class="fa-solid fa-sparkles sparkle-dot sd-bl"></i>
+            <i class="fa-solid fa-sparkles sparkle-dot sd-br"></i>
+
+            <h3 style="color: var(--teal); text-align: center; margin-bottom: 6px;">ইনবক্স ও নোটিশ বোর্ড</h3>
+            <p class="muted" style="text-align: center; margin-bottom: 12px;">
+                Nagad Bank থেকে আপনার সর্বশেষ নোটিশ ও হিস্টরি নিচে দেখানো হলো।
+            </p>
+
+            <div class="history-entry" style="background:#f0fdfa;border-left-color:var(--gold-bright);">
+                <strong style="color:#0f766e;"><i class="fa-solid fa-bell"></i> নোটিশ:</strong>
+                <div style="margin-top:3px;" id="inboxNoticeDetail">প্রক্রিয়াধীন রয়েছে, অনুগ্রহ করে ২০ মিনিট অপেক্ষা করুন।</div>
+            </div>
+
+            <div style="font-size:13px;font-weight:700;color:var(--teal);margin:10px 0 6px;">লেনদেন হিস্টরি</div>
+            <div id="modalHistoryContainer"></div>
+
+            <button class="btn btn-teal" style="margin-top:12px;" onclick="closeCustomBoard()">ঠিক আছে (OK)</button>
+        </div>
+    </div>
+
+    <div class="toast-pill" id="toastPill"></div>
+
+    <nav class="bottom-bar" id="bottomBar">
+        <button class="tab-btn active" onclick="showScreen('screen-home', this)">
+            <i class="fa-solid fa-house"></i>
+            <span>হোম</span>
+        </button>
+        <button class="tab-btn" onclick="startLoanForm(state.scheme, this)">
+            <i class="fa-solid fa-hand-holding-dollar"></i>
+            <span>লোন</span>
+        </button>
+        <button class="tab-btn" onclick="openInboxModal(this)">
+            <i class="fa-solid fa-envelope"></i>
+            <span>ইনবক্স</span>
+        </button>
+    </nav>
+</div>
+
+<script>
+    const state = {
+        user: "ইউজার",
+        phone: "",
+        referCode: "NGD8842",
+        balanceVisible: false,
+        balance: 0,
+        scheme: "আশা ব্যাংক লোন",
+        gateway: "bKash",
+        loanAmount: 3000,
+        months: 6,
+        capLogin: 0,
+        capReg: 0,
+        noticeText: "প্রক্রিয়াধীন রয়েছে, অনুগ্রহ করে ২০ মিনিট অপেক্ষা করুন।",
+        history: []
+    };
+
+    const liveUpdates = [
+        "তানভীর আহমেদ • লোন অনুমোদিত: ৳২৫,০০০ • ২ মিনিট আগে",
+        "নুসরাত জাহান • লোন অনুমোদিত: ৳৪০,০০০ • ৩ মিনিট আগে",
+        "রাকিবুল হাসান • ৭% জামানত জমা সম্পন্ন • ৫ মিনিট আগে",
+        "সাবিনা ইয়াসমিন • লোন অনুমোদিত: ৳৩০,০০০ • ৭ মিনিট আগে",
+        "মেহেদী হাসান • লোন অনুমোদিত: ৳২০,০০০ • ১০ মিনিট আগে"
+    ];
+    let liveIdx = 0;
+
+    setInterval(() => {
+        liveIdx = (liveIdx + 1) % liveUpdates.length;
+        const el = document.getElementById("tickerText");
+        if (el) el.textContent = liveUpdates[liveIdx];
+    }, 2800);
+
+    function scrubInjectedBadge() {
+        document.querySelectorAll("div, a, span, section, aside").forEach(el => {
+            if (el.closest(".phone-frame")) return;
+            const txt = (el.textContent || "").trim();
+            if ((/powered by netlify/i.test(txt) || /build your own site with netlify/i.test(txt)) && txt.length < 260) {
+                el.style.display = "none";
+                el.remove();
+            }
+        });
+    }
+    setInterval(scrubInjectedBadge, 800);
+
+    let toastTimer = null;
+    function showToast(msg) {
+        const pill = document.getElementById("toastPill");
+        pill.textContent = msg;
+        pill.classList.add("visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+            pill.classList.remove("visible");
+        }, 3200);
+    }
+
+    function calcSevenPercentDeposit(loanAmt) {
+        return Math.round(Number(loanAmt || 0) * 0.07);
+    }
+
+    function liveDepositPreview() {
+        const amt = Number(document.getElementById("loanAmountInput").value) || 0;
+        const dep7 = calcSevenPercentDeposit(amt);
+        document.getElementById("live7PercentNote").textContent =
+            `আনুমানিক জামানত (৭%): ৳${dep7.toLocaleString("en-US", { minimumFractionDigits: 2 })}`;
+        document.getElementById("depAmountInput").value = dep7;
+    }
+
+    function updateBalanceDisplay() {
+        document.getElementById("balanceBtn").textContent = state.balanceVisible
+            ? "৳ " + Number(state.balance).toFixed(2)
+            : "Tap To Balance";
+        document.getElementById("coCurrentBalance").textContent = "৳" + Number(state.balance).toFixed(2);
+    }
+
+    function refreshCaptcha() {
+        const a = Math.floor(Math.random() * 7) + 2;
+        const b = Math.floor(Math.random() * 7) + 1;
+        state.capLogin = a + b;
+        document.getElementById("loginCapText").textContent = `${a} + ${b} = ?`;
+
+        const c = Math.floor(Math.random() * 7) + 2;
+        const d = Math.floor(Math.random() * 7) + 1;
+        state.capReg = c + d;
+        document.getElementById("regCapText").textContent = `${c} + ${d} = ?`;
+    }
+
+    function showScreen(id, tabEl) {
+        document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+        document.getElementById(id).classList.add("active");
+        const isAuth = id === "screen-auth";
+        document.getElementById("bottomBar").style.display = isAuth ? "none" : "grid";
+        if (id === "screen-cashout") {
+            updateBalanceDisplay();
+            if (!document.getElementById("coCustomerName").value && state.user !== "ইউজার") {
+                document.getElementById("coCustomerName").value = state.user;
+            }
+        }
+        if (tabEl && tabEl.classList.contains("tab-btn")) {
+            document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+            tabEl.classList.add("active");
+        }
+        window.scrollTo(0, 0);
+    }
+
+    function switchAuth(mode) {
+        document.getElementById("loginView").style.display = mode === "login" ? "block" : "none";
+        document.getElementById("regView").style.display = mode === "reg" ? "block" : "none";
+        document.getElementById("loginError").textContent = "";
+        document.getElementById("regError").textContent = "";
+        refreshCaptcha();
+    }
+
+    function togglePass(inputId) {
+        const inp = document.getElementById(inputId);
+        inp.type = inp.type === "password" ? "text" : "password";
+    }
+
+    function isStrongPassword(pw) {
+        return /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{6,}$/.test(pw);
+    }
+
+    function getUsersStore() {
+        return JSON.parse(localStorage.getItem("nagad_users_db") || "{}");
+    }
+
+    function saveUsersStore(db) {
+        localStorage.setItem("nagad_users_db", JSON.stringify(db));
+    }
+
+    function setupReferDetails(phone) {
+        const code = "NGD" + (phone ? phone.slice(-4) : "8842");
+        state.referCode = code;
+        const baseUrl = window.location.href.split("?")[0];
+        document.getElementById("myReferCodeInput").value = code;
+        document.getElementById("myReferLinkInput").value = `${baseUrl}?ref=${code}`;
+    }
+
+    function openReferScreen() {
+        setupReferDetails(state.phone);
+        showScreen("screen-refer");
+    }
+
+    function copyReferText(inputId) {
+        const val = document.getElementById(inputId).value;
+        navigator.clipboard?.writeText(val);
+        showToast("কপি হয়েছে! এখন নতুন গ্রাহককে শেয়ার করুন।");
+    }
+
+    function doLogin() {
+        const u = document.getElementById("loginUser").value.trim();
+        const p = document.getElementById("loginPass").value;
+        const cap = Number(document.getElementById("loginCapInput").value);
+        const err = document.getElementById("loginError");
+
+        if (!/^01[3-9]\d{8}$/.test(u)) return (err.textContent = "সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন।");
+        if (!p) return (err.textContent = "পাসওয়ার্ড লিখুন।");
+        if (cap !== state.capLogin) return (err.textContent = "সিকিউরিটি যোগফল সঠিক নয়।");
+
+        const db = getUsersStore();
+        if (!db[u]) {
+            return (err.textContent = "এই নম্বরে কোনো অ্যাকাউন্ট নেই! আগে রেজিস্টার করুন।");
+        }
+        if (db[u].pass !== p) {
+            return (err.textContent = "ভুল পাসওয়ার্ড! সঠিক পাসওয়ার্ড লিখুন।");
+        }
+
+        err.textContent = "";
+        state.user = db[u].name;
+        state.phone = u;
+        document.getElementById("hdrName").textContent = state.user;
+        setupReferDetails(u);
+        updateBalanceDisplay();
+        renderHistoryUI();
+        showScreen("screen-home");
+    }
+
+    function doRegister() {
+        const name = document.getElementById("regName").value.trim();
+        const phone = document.getElementById("regPhone").value.trim();
+        const refUsed = document.getElementById("regRefCode").value.trim();
+        const pass = document.getElementById("regPass").value;
+        const pass2 = document.getElementById("regPassConfirm").value;
+        const cap = Number(document.getElementById("regCapInput").value);
+        const err = document.getElementById("regError");
+
+        if (name.length < 2) return (err.textContent = "আপনার পূর্ণ নাম লিখুন।");
+        if (!/^01[3-9]\d{8}$/.test(phone)) return (err.textContent = "সঠিক মোবাইল নম্বর দিন (01XXXXXXXXX)।");
+        if (!isStrongPassword(pass)) {
+            return (err.textContent = "পাসওয়ার্ড দুর্বল! কমপক্ষে ৬ অক্ষর, বড়/ছোট হাতের অক্ষর, সংখ্যা ও চিহ্ন (যেমন @, #) দিন।");
+        }
+        if (pass !== pass2) return (err.textContent = "উভয় পাসওয়ার্ড মিলছে না।");
+        if (cap !== state.capReg) return (err.textContent = "সিকিউরিটি যোগফল ভুল হয়েছে।");
+
+        const db = getUsersStore();
+        if (db[phone]) return (err.textContent = "এই নম্বরে ইতিমধ্যে অ্যাকাউন্ট খোলা আছে।");
+
+        db[phone] = { name, phone, pass, refUsed };
+        saveUsersStore(db);
+        err.textContent = "";
+        state.user = name;
+        state.phone = phone;
+        document.getElementById("hdrName").textContent = state.user;
+        setupReferDetails(phone);
+        updateBalanceDisplay();
+        renderHistoryUI();
+        showScreen("screen-home");
+    }
+
+    function doLogout() {
+        state.balanceVisible = false;
+        updateBalanceDisplay();
+        refreshCaptcha();
+        showScreen("screen-auth");
+    }
+
+    function toggleBalance() {
+        state.balanceVisible = !state.balanceVisible;
+        updateBalanceDisplay();
+    }
+
+    function startLoanForm(schemeName, tabEl) {
+        state.scheme = schemeName || "আশা ব্যাংক লোন";
+        document.getElementById("selectedSchemeBadge").textContent = "নির্বাচিত স্কিম: " + state.scheme;
+        if (!document.getElementById("loanApplicantName").value && state.user !== "ইউজার") {
+            document.getElementById("loanApplicantName").value = state.user;
+        }
+        liveDepositPreview();
+        showScreen("screen-loan-form", tabEl);
+    }
+
+    function calculateAndShowSchedule() {
+        const amt = Number(document.getElementById("loanAmountInput").value) || 0;
+        if (amt < 3000) {
+            return showToast("সর্বনিম্ন ৩,০০০ টাকা থেকে লোন শুরু! অনুগ্রহ করে ৩,০০০ বা তার বেশি লিখুন।");
+        }
+        const months = Number(document.getElementById("loanMonthsInput").value) || 6;
+        const ratePercent = 6;
+        const interest = (amt * ratePercent) / 100;
+        const total = amt + interest;
+        const deposit = calcSevenPercentDeposit(amt);
+
+        state.loanAmount = amt;
+        state.months = months;
+
+        document.getElementById("sumPrincipal").textContent = "৳" + amt.toLocaleString("en-US", { minimumFractionDigits: 2 });
+        document.getElementById("sumRate").textContent = ratePercent + "%";
+        document.getElementById("sumInterest").textContent = "৳" + interest.toLocaleString("en-US", { minimumFractionDigits: 2 });
+        document.getElementById("sumTotal").textContent = "৳" + total.toLocaleString("en-US", { minimumFractionDigits: 2 });
+        document.getElementById("sumDeposit").textContent = "৳" + deposit.toLocaleString("en-US", { minimumFractionDigits: 2 });
+        document.getElementById("depAmountInput").value = deposit;
+
+        document.getElementById("nidSummaryText").textContent =
+            `আপনি ৳${amt.toLocaleString("en-US")} টাকার লোনের জন্য আবেদন করেছেন ${months} মাস মেয়াদে (জামানত ৭%: ৳${deposit})। দয়া করে আপনার জাতীয় পরিচয়পত্র আপলোড করুন।`;
+
+        const perMonthPrincipal = amt / months;
+        const perMonthInterest = interest / months;
+        const perMonthTotal = total / months;
+
+        let html = "";
+        const baseDate = new Date();
+        for (let i = 1; i <= months; i++) {
+            const d = new Date(baseDate.getFullYear(), baseDate.getMonth() + i, 22);
+            const dateStr = d.toLocaleDateString("en-US", { month: "short", day: "2-digit", year: "numeric" });
+            html += `
+                <div class="schedule-card">
+                    <div class="muted">${dateStr}</div>
+                    <div style="font-size: 16px; font-weight: 700; color: var(--teal); margin: 2px 0;">
+                        ৳${perMonthTotal.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                    </div>
+                    <div class="muted">আসল: ৳${perMonthPrincipal.toFixed(2)}</div>
+                    <div class="muted">ইন্টারেস্ট: ৳${perMonthInterest.toFixed(2)}</div>
+                </div>
+            `;
+        }
+        document.getElementById("installmentList").innerHTML = html;
+
+        state.history.unshift({
+            title: `লোন আবেদন (${state.scheme})`,
+            amount: "৳" + amt.toLocaleString("en-US", { minimumFractionDigits: 2 }),
+            meta: `${months} মাস • ৭% জামানত ৳${deposit}`
+        });
+        renderHistoryUI();
+        showScreen("screen-schedule");
+    }
+
+    function previewImage(input, imgId) {
+        if (input.files && input.files[0]) {
+            const reader = new FileReader();
+            reader.onload = e => {
+                const img = document.getElementById(imgId);
+                img.src = e.target.result;
+                img.style.display = "block";
+            };
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    function selectGateway(el, gwName) {
+        state.gateway = gwName;
+        document.querySelectorAll(".gw-card").forEach(c => c.classList.remove("selected"));
+        el.classList.add("selected");
+    }
+
+    function copyNumber() {
+        const val = document.getElementById("sendMoneyNum").value;
+        navigator.clipboard?.writeText(val);
+        showToast("সেন্ড মানি নম্বর কপি হয়েছে: " + val);
+    }
+
+    function submitDepositForm() {
+        const amt = Number(document.getElementById("depAmountInput").value);
+        const trx = document.getElementById("trxIdInput").value.trim();
+        if (!amt || !trx) {
+            return showToast("জামানতের পরিমাণ ও TrxID লিখুন।");
+        }
+
+        state.noticeText = "প্রক্রিয়াধীন রয়েছে, অনুগ্রহ করে ২০ মিনিট অপেক্ষা করুন।";
+        document.getElementById("headlineNoticeText").textContent = state.noticeText;
+        document.getElementById("inboxNoticeDetail").textContent = state.noticeText;
+
+        state.history.unshift({
+            title: `জামানত জমা (${state.gateway} • TrxID: ${trx})`,
+            amount: "৳" + amt.toLocaleString("en-US", { minimumFractionDigits: 2 }),
+            meta: "প্রক্রিয়াধীন রয়েছে, অনুগ্রহ করে ২০ মিনিট অপেক্ষা করুন।"
+        });
+
+        document.getElementById("trxIdInput").value = "";
+        renderHistoryUI();
+        showToast("প্রক্রিয়াধীন রয়েছে, অনুগ্রহ করে ২০ মিনিট অপেক্ষা করুন।");
+        showScreen("screen-home");
+    }
+
+    function submitCashOut() {
+        const cname = document.getElementById("coCustomerName").value.trim();
+        const bkash = document.getElementById("coBkashNumber").value.trim();
+        const addr = document.getElementById("coAddress").value.trim();
+        const amt = Number(document.getElementById("coAmount").value);
+
+        if (!cname) return showToast("গ্রাহকের পূর্ণ নাম লিখুন।");
+        if (!/^01[3-9]\d{8}$/.test(bkash)) return showToast("সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন।");
+        if (addr.length < 4) return showToast("গ্রাহকের ঠিকানা লিখুন।");
+        if (!amt || amt <= 0) return showToast("সঠিক উত্তোলনের পরিমাণ লিখুন।");
+
+        if (state.balance <= 0 || amt > state.balance) {
+            return showToast("আপনার অ্যাকাউন্টে টাকা নেই! ব্যালেন্স না থাকলে উত্তোলন হবে না।");
+        }
+
+        state.balance -= amt;
+        updateBalanceDisplay();
+
+        state.history.unshift({
+            title: `উত্তোলন (${cname} • ${bkash})`,
+            amount: "৳" + amt.toLocaleString("en-US", { minimumFractionDigits: 2 }),
+            meta: `ঠিকানা: ${addr} • এইমাত্র`
+        });
+
+        document.getElementById("coBkashNumber").value = "";
+        document.getElementById("coAddress").value = "";
+        document.getElementById("coAmount").value = "";
+        renderHistoryUI();
+        showToast("উত্তোলন রিকোয়েস্ট সফল হয়েছে!");
+        showScreen("screen-home");
+    }
+
+    function renderHistoryUI() {
+        const modalBox = document.getElementById("modalHistoryContainer");
+        if (!state.history.length) {
+            modalBox.innerHTML = `<div class="muted" style="text-align:center;padding:10px;">এখনো কোনো লেনদেন হিস্টরি নেই।</div>`;
+            return;
+        }
+        modalBox.innerHTML = state.history.map(h => `
+            <div class="history-entry">
+                <div style="display:flex;justify-content:space-between;font-weight:700;">
+                    <span>${h.title}</span>
+                    <span style="color:var(--teal);">${h.amount}</span>
+                </div>
+                <div class="muted" style="margin-top:2px;">${h.meta}</div>
+            </div>
+        `).join("");
+    }
+
+    function openInboxModal(tabEl) {
+        renderHistoryUI();
+        document.getElementById("customModal").classList.add("show");
+        if (tabEl && tabEl.classList.contains("tab-btn")) {
+            document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+            tabEl.classList.add("active");
+        }
+    }
+
+    function closeCustomBoard() {
+        document.getElementById("customModal").classList.remove("show");
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+        scrubInjectedBadge();
+        const params = new URLSearchParams(window.location.search);
+        const refParam = params.get("ref");
+        if (refParam) {
+            switchAuth("reg");
+            document.getElementById("regRefCode").value = refParam;
+        }
+    });
+
+    refreshCaptcha();
+    liveDepositPreview();
+    updateBalanceDisplay();
+    renderHistoryUI();
+</script>
+</body>
+</html>
